@@ -11,26 +11,22 @@
 
   /* ---------- INTRO + hero reveal ---------- */
   const intro = $("#intro");
-  const heroLines = $$(".hero__title .reveal > span");
 
-  function revealHero() {
-    if (reduce) { heroLines.forEach(s => (s.style.transform = "none")); return; }
-    gsap.to(heroLines, { y: "0%", duration: 1, ease: "expo.out", stagger: 0.09, delay: 0.1 });
-  }
+  // CSS-driven hero reveal (does not depend on rAF, so it always fires)
+  const revealHero = () => document.body.classList.add("hero-in");
+  const finishIntro = () => { if (intro) intro.style.display = "none"; revealHero(); };
 
   if (reduce) {
-    intro.style.display = "none";
-    revealHero();
+    finishIntro();
   } else {
-    const tl = gsap.timeline();
-    tl.to(".intro__line", { width: "min(60vw,520px)", duration: 0.9, ease: "expo.inOut" })
-      .to(".intro__word", { opacity: 1, duration: 0.5 }, "-=0.4")
-      .to(".intro__word", { opacity: 0, duration: 0.4, delay: 0.35 })
-      .to(".intro", {
-        yPercent: -100, duration: 0.9, ease: "expo.inOut",
-        onComplete: () => { intro.style.display = "none"; }
-      })
-      .add(revealHero, "-=0.5");
+    gsap.timeline()
+      .to(".intro__line", { width: "100%", duration: 0.7, ease: "expo.inOut" })
+      .to(".intro__panel--top", { yPercent: -100, duration: 0.9, ease: "expo.inOut" }, "+=0.15")
+      .to(".intro__panel--bottom", { yPercent: 100, duration: 0.9, ease: "expo.inOut" }, "<")
+      .to(".intro__line", { opacity: 0, duration: 0.4 }, "<")
+      .add(revealHero, "-=0.6");
+    // safety net: if rAF is throttled (background tab), guarantee reveal anyway
+    setTimeout(finishIntro, 2600);
   }
 
   /* ---------- NAV solidify ---------- */
@@ -38,6 +34,22 @@
   const onScroll = () => nav.classList.toggle("solid", window.scrollY > 60);
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
+
+  /* ---------- mobile menu ---------- */
+  const burger = $("#navBurger"), navLinks = $("#navLinks");
+  if (burger && navLinks) {
+    const closeMenu = () => {
+      burger.classList.remove("open"); navLinks.classList.remove("open");
+      document.body.classList.remove("menu-open"); burger.setAttribute("aria-expanded", "false");
+    };
+    burger.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      burger.classList.toggle("open", open);
+      document.body.classList.toggle("menu-open", open);
+      burger.setAttribute("aria-expanded", String(open));
+    });
+    $$("a", navLinks).forEach(a => a.addEventListener("click", closeMenu));
+  }
 
   /* ---------- count-up stats ---------- */
   $$(".stat__num").forEach(el => {
@@ -61,7 +73,7 @@
   });
 
   /* ---------- generic reveal on scroll ---------- */
-  $$(".section-title, .section-lead, .reason, .doc, .acc, .index, .contact__list, .trust__labels")
+  $$(".section-title, .section-lead, .reason, .doc, .acc, .index, .contact__list, .trust__labels, .vcard")
     .forEach(el => el.setAttribute("data-reveal", ""));
   const revIO = new IntersectionObserver(es => {
     es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); revIO.unobserve(e.target); } });
@@ -83,6 +95,47 @@
         onComplete: () => { viewer.src = src; gsap.to(viewer, { opacity: 1, duration: 0.35 }); }
       });
     });
+  });
+
+  /* ---------- lightbox (see-through images) ---------- */
+  const lb = $("#lightbox"), lbImg = $("#lbImg"), lbCap = $("#lbCap");
+  const items = rows.map(r => ({ img: r.dataset.img, name: $(".index__name", r).textContent.trim() }));
+  let lbIndex = 0;
+  function renderLB() {
+    const it = items[lbIndex];
+    lbImg.src = it.img; lbImg.alt = it.name; lbCap.textContent = it.name;
+  }
+  function openLB(i) {
+    lbIndex = i; renderLB(); lb.classList.add("open");
+    lb.setAttribute("aria-hidden", "false"); document.body.classList.add("menu-open");
+  }
+  function closeLB() {
+    lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("menu-open");
+  }
+  const stepLB = d => { lbIndex = (lbIndex + d + items.length) % items.length; renderLB(); };
+
+  rows.forEach((row, i) => {
+    const open = e => { e.stopPropagation(); openLB(i); };
+    $(".index__view", row).addEventListener("click", open);
+    // tap the row opens it too (key on touch where hover doesn't exist)
+    row.addEventListener("click", () => openLB(i));
+  });
+  const expandBtn = $("#indexExpand");
+  if (expandBtn) expandBtn.addEventListener("click", () => {
+    const cur = viewer.getAttribute("src");
+    const idx = items.findIndex(it => it.img === cur);
+    openLB(idx < 0 ? 0 : idx);
+  });
+  $("#lbClose").addEventListener("click", closeLB);
+  $("#lbPrev").addEventListener("click", () => stepLB(-1));
+  $("#lbNext").addEventListener("click", () => stepLB(1));
+  lb.addEventListener("click", e => { if (e.target === lb) closeLB(); });
+  document.addEventListener("keydown", e => {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") closeLB();
+    if (e.key === "ArrowLeft") stepLB(-1);
+    if (e.key === "ArrowRight") stepLB(1);
   });
 
   /* ---------- team drag-to-scroll ---------- */
@@ -118,6 +171,25 @@
     function next() { showQuote((qi + 1) % quotes.length); }
     function resetTimer() { clearInterval(qTimer); qTimer = setInterval(next, 5000); }
     resetTimer();
+  }
+
+  /* ---------- patient video modal ---------- */
+  const vmodal = $("#vmodal"), vmFrame = $("#vmFrame");
+  if (vmodal) {
+    const openVideo = id => {
+      vmFrame.innerHTML = '<iframe src="https://www.youtube.com/embed/' + id +
+        '?autoplay=1&rel=0&playsinline=1" title="Patient video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+      vmodal.classList.add("open"); vmodal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("menu-open");
+    };
+    const closeVideo = () => {
+      vmodal.classList.remove("open"); vmodal.setAttribute("aria-hidden", "true");
+      vmFrame.innerHTML = ""; document.body.classList.remove("menu-open");
+    };
+    $$(".vcard").forEach(c => c.addEventListener("click", () => openVideo(c.dataset.yt)));
+    $("#vmClose").addEventListener("click", closeVideo);
+    vmodal.addEventListener("click", e => { if (e.target === vmodal) closeVideo(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && vmodal.classList.contains("open")) closeVideo(); });
   }
 
   /* ---------- FAQ accordion ---------- */

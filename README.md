@@ -2,7 +2,9 @@
 
 A fast, premium single-page site for Revamp Dental (Miyapur, Hyderabad). Built to do one job: get a visitor to book a call.
 
-Style: "Editorial Clinical" — off-white + deep evergreen-ink + teal accent, Fraunces serif + Familjen Grotesk. Inspired by the two top-ranked dental sites on Awwwards (Aventura Dental, LAVA Dental).
+Style: "Editorial Clinical" — warm off-white + near-black ink + brand-red accent (matched to the logo's red butterfly), Fraunces serif + Familjen Grotesk. Inspired by the two top-ranked dental sites on Awwwards (Aventura Dental, LAVA Dental).
+
+Includes: horizontal curtain intro, real bundled treatment photos with a click-to-expand lightbox, a "Patient Stories" section with the clinic's own YouTube videos in a pop-up player, mobile menu, and a form-first mobile layout.
 
 ## Files
 - `index.html` — the page

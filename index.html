@@ -13,10 +13,11 @@
 </head>
 <body>
 
-<!-- INTRO OVERLAY -->
+<!-- INTRO OVERLAY (horizontal curtain) -->
 <div class="intro" id="intro" aria-hidden="true">
+  <span class="intro__panel intro__panel--top"></span>
+  <span class="intro__panel intro__panel--bottom"></span>
   <span class="intro__line"></span>
-  <span class="intro__word">Revamp</span>
 </div>
 
 <!-- NAV -->
@@ -25,17 +26,22 @@
     <span class="nav__mark">R</span>
     <span class="nav__name">Revamp<em>Dental</em></span>
   </a>
-  <nav class="nav__links" aria-label="Primary">
+  <nav class="nav__links" id="navLinks" aria-label="Primary">
     <a href="#treatments">Treatments</a>
     <a href="#why">Why Revamp</a>
     <a href="#team">Specialists</a>
     <a href="#faq">FAQ</a>
+    <a href="tel:+917075188098" class="nav__links-phone">Call +91 70751 88098</a>
+    <a href="#book" class="btn btn--accent btn--sm nav__links-cta">
+      <span class="btn__label"><span>Book a Call</span><span>Book a Call</span></span>
+    </a>
   </nav>
   <div class="nav__actions">
     <a href="tel:+917075188098" class="nav__phone">+91 70751 88098</a>
     <a href="#book" class="btn btn--accent btn--sm" data-magnetic>
       <span class="btn__label"><span>Book a Call</span><span>Book a Call</span></span>
     </a>
+    <button class="nav__burger" id="navBurger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
   </div>
 </header>
 
@@ -144,33 +150,42 @@
 
   <div class="index">
     <ul class="index__list" id="indexList">
-      <li class="index__row" data-img="https://revampdental.com/wp-content/uploads/2025/12/dental-implant-2.png">
+      <li class="index__row" data-img="assets/treatments/implants.jpg">
         <span class="index__no">01</span><span class="index__name">Dental Implants</span><span class="index__meta">Permanent · Single visit options</span>
+        <button class="index__view" aria-label="View Dental Implants">View</button>
       </li>
-      <li class="index__row" data-img="https://revampdental.com/wp-content/uploads/2025/12/root-canal-treatment-1.png">
+      <li class="index__row" data-img="assets/treatments/rootcanal.jpg">
         <span class="index__no">02</span><span class="index__name">Root Canal Treatment</span><span class="index__meta">Painless · Laser-assisted</span>
+        <button class="index__view" aria-label="View Root Canal Treatment">View</button>
       </li>
-      <li class="index__row" data-img="https://revampdental.com/wp-content/uploads/2025/12/braces-crown.png">
+      <li class="index__row" data-img="assets/treatments/braces.jpg">
         <span class="index__no">03</span><span class="index__name">Braces &amp; Aligners</span><span class="index__meta">Metal · Ceramic · Clear aligners</span>
+        <button class="index__view" aria-label="View Braces and Aligners">View</button>
       </li>
-      <li class="index__row" data-img="https://revampdental.com/wp-content/uploads/2025/12/tooth-whitening-2.png">
+      <li class="index__row" data-img="assets/treatments/whitening.jpg">
         <span class="index__no">04</span><span class="index__name">Teeth Whitening</span><span class="index__meta">In-clinic · Visible in one sitting</span>
+        <button class="index__view" aria-label="View Teeth Whitening">View</button>
       </li>
-      <li class="index__row" data-img="https://revampdental.com/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-24-at-12.57.33-e1769515973619.jpeg">
+      <li class="index__row" data-img="assets/treatments/wisdom.jpg">
         <span class="index__no">05</span><span class="index__name">Wisdom Tooth Removal</span><span class="index__meta">Surgical · Smooth recovery</span>
+        <button class="index__view" aria-label="View Wisdom Tooth Removal">View</button>
       </li>
-      <li class="index__row" data-img="https://revampdental.com/wp-content/uploads/2026/01/images-3.jpg">
+      <li class="index__row" data-img="assets/treatments/pediatric.jpg">
         <span class="index__no">06</span><span class="index__name">Pediatric Dentistry</span><span class="index__meta">Gentle care for children</span>
+        <button class="index__view" aria-label="View Pediatric Dentistry">View</button>
       </li>
-      <li class="index__row" data-img="https://revampdental.com/wp-content/uploads/2025/12/gum-problem.png">
+      <li class="index__row" data-img="assets/treatments/gum.jpg">
         <span class="index__no">07</span><span class="index__name">Gum Treatment</span><span class="index__meta">Laser gum &amp; soft tissue</span>
+        <button class="index__view" aria-label="View Gum Treatment">View</button>
       </li>
-      <li class="index__row" data-img="https://revampdental.com/wp-content/uploads/2026/01/dfjjdf-e1769516047296.jpg">
+      <li class="index__row" data-img="assets/treatments/crowns.jpg">
         <span class="index__no">08</span><span class="index__name">Bridges &amp; Crowns</span><span class="index__meta">Natural-looking restorations</span>
+        <button class="index__view" aria-label="View Bridges and Crowns">View</button>
       </li>
     </ul>
     <div class="index__viewer" aria-hidden="true">
-      <img id="indexImg" src="https://revampdental.com/wp-content/uploads/2025/12/dental-implant-2.png" alt="" />
+      <img id="indexImg" src="assets/treatments/implants.jpg" alt="" />
+      <button class="index__expand" id="indexExpand" aria-label="View full image">Expand</button>
     </div>
   </div>
 
@@ -257,6 +272,44 @@
   <div class="quotes__dots" id="quoteDots"></div>
 </section>
 
+<!-- PATIENT STORY VIDEOS -->
+<section class="videos" id="stories">
+  <div class="section-head">
+    <span class="eyebrow eyebrow--dark">05 — Patient Stories</span>
+    <h2 class="section-title reveal-lines">What patients say<br/>about our clinic.</h2>
+    <p class="section-lead">Real stories, in their own words. Tap any video to watch.</p>
+  </div>
+  <div class="vgrid">
+    <button class="vcard" data-yt="_9-Huwtnn24" aria-label="Watch: Pain-Free Root Canal patient review">
+      <img src="assets/videos/rootcanal.jpg" alt="Patient review — pain-free root canal" loading="lazy" />
+      <span class="vcard__shade" aria-hidden="true"></span>
+      <span class="vcard__play" aria-hidden="true"></span>
+      <span class="vcard__title">Patient Review — Pain-Free Root Canal</span>
+    </button>
+    <button class="vcard" data-yt="ZdVbx1oBzWg" aria-label="Watch: Gingivitis and gum care patient experience">
+      <img src="assets/videos/gingivitis.jpg" alt="Patient experience — gum care" loading="lazy" />
+      <span class="vcard__shade" aria-hidden="true"></span>
+      <span class="vcard__play" aria-hidden="true"></span>
+      <span class="vcard__title">Hear From Our Patients — Gum Care</span>
+    </button>
+    <button class="vcard" data-yt="cAYJq22HtrU" aria-label="Watch: Gum problems explained">
+      <img src="assets/videos/gumproblem.jpg" alt="Gum problems explained" loading="lazy" />
+      <span class="vcard__shade" aria-hidden="true"></span>
+      <span class="vcard__play" aria-hidden="true"></span>
+      <span class="vcard__title">Gum Problems Explained in 1 Minute</span>
+    </button>
+    <button class="vcard" data-yt="0OKHN5iwCqE" aria-label="Watch: Gum disease and diabetes explained">
+      <img src="assets/videos/gumdiabetes.jpg" alt="Gum disease and diabetes" loading="lazy" />
+      <span class="vcard__shade" aria-hidden="true"></span>
+      <span class="vcard__play" aria-hidden="true"></span>
+      <span class="vcard__title">Gum Disease &amp; Diabetes Connection</span>
+    </button>
+  </div>
+  <a href="https://www.youtube.com/@Revampdentalclinichyd" target="_blank" rel="noopener" class="btn btn--ghost" data-magnetic>
+    <span class="btn__label"><span>Watch more on YouTube</span><span>Watch more on YouTube</span></span>
+  </a>
+</section>
+
 <!-- STATS BANNER -->
 <section class="banner">
   <div class="banner__grain" aria-hidden="true"></div>
@@ -269,7 +322,7 @@
 <!-- FAQ -->
 <section class="faq" id="faq">
   <div class="section-head">
-    <span class="eyebrow eyebrow--dark">05 — Questions</span>
+    <span class="eyebrow eyebrow--dark">06 — Questions</span>
     <h2 class="section-title reveal-lines">Still have<br/>questions?</h2>
   </div>
   <div class="accordion">
@@ -297,7 +350,7 @@
   <div class="contact__grain" aria-hidden="true"></div>
   <div class="contact__grid">
     <div class="contact__info">
-      <span class="eyebrow">06 — Get in touch</span>
+      <span class="eyebrow">07 — Get in touch</span>
       <h2 class="contact__title">Let's get you<br/>booked in.</h2>
       <ul class="contact__list">
         <li><span>Visit</span><a href="https://maps.google.com/?q=Revamp+Dental+Clinic+Miyapur" target="_blank" rel="noopener">Near B Bicha Reddy Pure Ghee Sweets, Miyapur Rd, Hyderabad 500049</a></li>
@@ -362,6 +415,23 @@
 <div class="float">
   <a href="https://wa.me/917075188098" target="_blank" rel="noopener" class="float__btn float__btn--wa" aria-label="WhatsApp us">WhatsApp</a>
   <a href="tel:+917075188098" class="float__btn float__btn--call" aria-label="Call us">Call</a>
+</div>
+
+<!-- VIDEO MODAL -->
+<div class="vmodal" id="vmodal" aria-hidden="true" role="dialog" aria-label="Patient video">
+  <button class="vmodal__close" id="vmClose" aria-label="Close video">&times;</button>
+  <div class="vmodal__frame" id="vmFrame"></div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Treatment image">
+  <button class="lightbox__close" id="lbClose" aria-label="Close">&times;</button>
+  <button class="lightbox__nav lightbox__nav--prev" id="lbPrev" aria-label="Previous">&#8249;</button>
+  <figure class="lightbox__fig">
+    <img id="lbImg" src="" alt="" />
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+  <button class="lightbox__nav lightbox__nav--next" id="lbNext" aria-label="Next">&#8250;</button>
 </div>
 
 <!-- CUSTOM CURSOR -->
