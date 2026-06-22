@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Revamp Dental — Premium Dentistry in Miyapur, Hyderabad</title>
+<meta name="description" content="MDS specialists, advanced laser technology, strict sterilization and no-cost EMI. Book a painless dental consultation at Revamp Dental, Miyapur, Hyderabad." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- INTRO OVERLAY -->
+<div class="intro" id="intro" aria-hidden="true">
+  <span class="intro__line"></span>
+  <span class="intro__word">Revamp</span>
+</div>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <a href="#top" class="nav__logo">
+    <span class="nav__mark">R</span>
+    <span class="nav__name">Revamp<em>Dental</em></span>
+  </a>
+  <nav class="nav__links" aria-label="Primary">
+    <a href="#treatments">Treatments</a>
+    <a href="#why">Why Revamp</a>
+    <a href="#team">Specialists</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <div class="nav__actions">
+    <a href="tel:+917075188098" class="nav__phone">+91 70751 88098</a>
+    <a href="#book" class="btn btn--accent btn--sm" data-magnetic>
+      <span class="btn__label"><span>Book a Call</span><span>Book a Call</span></span>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero__grain" aria-hidden="true"></div>
+  <div class="hero__inner">
+    <div class="hero__copy">
+      <span class="eyebrow">Miyapur · Hyderabad · MDS Specialists</span>
+      <h1 class="hero__title">
+        <span class="reveal"><span>Dentistry that</span></span>
+        <span class="reveal"><span>never feels</span></span>
+        <span class="reveal"><span class="italic">rushed.</span></span>
+      </h1>
+      <p class="hero__sub">
+        Advanced laser technology, all specialists under one roof, and care
+        that takes the time to explain everything. Painless treatment, honest pricing.
+      </p>
+      <div class="hero__stats">
+        <div class="stat"><span class="stat__num" data-count="12">0</span><span class="stat__plus">+</span><span class="stat__label">Expert Dentists</span></div>
+        <div class="stat"><span class="stat__num" data-count="20">0</span><span class="stat__plus">+</span><span class="stat__label">Specialities</span></div>
+        <div class="stat"><span class="stat__num" data-count="5000">0</span><span class="stat__plus">+</span><span class="stat__label">Smiles Restored</span></div>
+      </div>
+    </div>
+
+    <!-- HERO FORM -->
+    <aside class="bookcard" id="book" aria-label="Book an appointment">
+      <h2 class="bookcard__title">Book a Call</h2>
+      <p class="bookcard__note">Speak to an MDS specialist. We help you understand your options and pricing — no pressure.</p>
+      <form class="form" id="bookform" action="https://api.web3forms.com/submit" method="POST">
+        <!-- Replace with your Web3Forms access key (free at web3forms.com) -->
+        <input type="hidden" name="access_key" value="YOUR-WEB3FORMS-ACCESS-KEY" />
+        <input type="hidden" name="subject" value="New booking request — Revamp Dental" />
+        <input type="checkbox" name="botcheck" class="hidden" style="display:none" aria-hidden="true" />
+
+        <div class="field">
+          <input type="text" id="name" name="name" placeholder=" " required />
+          <label for="name">Full name</label>
+        </div>
+        <div class="field">
+          <input type="tel" id="phone" name="phone" placeholder=" " pattern="[0-9+ ]{8,15}" required />
+          <label for="phone">Phone number</label>
+        </div>
+        <div class="field field--select">
+          <select id="concern" name="concern" required>
+            <option value="" disabled selected hidden></option>
+            <option>Dental Implants</option>
+            <option>Root Canal</option>
+            <option>Braces &amp; Aligners</option>
+            <option>Teeth Whitening</option>
+            <option>Wisdom Tooth Removal</option>
+            <option>Pediatric Dentistry</option>
+            <option>Gum Treatment</option>
+            <option>General Check-up</option>
+            <option>Something else</option>
+          </select>
+          <label for="concern">What can we help with?</label>
+        </div>
+        <div class="field">
+          <input type="text" id="time" name="preferred_time" placeholder=" " />
+          <label for="time">Preferred day / time (optional)</label>
+        </div>
+
+        <button type="submit" class="btn btn--accent btn--block" data-magnetic>
+          <span class="btn__label"><span>Request My Call</span><span>Request My Call</span></span>
+        </button>
+        <p class="form__msg" id="formMsg" role="status"></p>
+        <p class="bookcard__alt">Prefer to talk now? <a href="tel:+917075188098">Call +91 70751 88098</a></p>
+      </form>
+    </aside>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<section class="trust">
+  <div class="trust__labels">
+    <span>MDS Specialists</span><i></i>
+    <span>Strict Sterilization</span><i></i>
+    <span>No-Cost EMI</span><i></i>
+    <span>Laser-Assisted Care</span><i></i>
+    <span>All Specialists, One Roof</span>
+  </div>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <img src="https://revampdental.com/wp-content/uploads/2026/01/download-9.png" alt="" />
+      <img src="https://revampdental.com/wp-content/uploads/2026/01/download-4.jpg" alt="" />
+      <img src="https://revampdental.com/wp-content/uploads/2026/01/download-10-e1769359357152.png" alt="" />
+      <img src="https://revampdental.com/wp-content/uploads/2026/01/download-8-e1769359344505.png" alt="" />
+      <img src="https://revampdental.com/wp-content/uploads/2026/01/download-9.png" alt="" />
+      <img src="https://revampdental.com/wp-content/uploads/2026/01/download-4.jpg" alt="" />
+      <img src="https://revampdental.com/wp-content/uploads/2026/01/download-10-e1769359357152.png" alt="" />
+      <img src="https://revampdental.com/wp-content/uploads/2026/01/download-8-e1769359344505.png" alt="" />
+    </div>
+  </div>
+</section>
+
+<!-- TREATMENTS -->
+<section class="treatments" id="treatments">
+  <div class="section-head">
+    <span class="eyebrow eyebrow--dark">01 — Treatments</span>
+    <h2 class="section-title reveal-lines">Complete oral care,<br/>under one roof.</h2>
+    <p class="section-lead">Every treatment delivered by MDS-certified specialists using advanced digital and laser technology, for safe and genuinely painless dentistry.</p>
+  </div>
+
+  <div class="index">
+    <ul class="index__list" id="indexList">
+      <li class="index__row" data-img="https://revampdental.com/wp-content/uploads/2025/12/dental-implant-2.png">
+        <span class="index__no">01</span><span class="index__name">Dental Implants</span><span class="index__meta">Permanent · Single visit options</span>
+      </li>
+      <li class="index__row" data-img="https://revampdental.com/wp-content/uploads/2025/12/root-canal-treatment-1.png">
+        <span class="index__no">02</span><span class="index__name">Root Canal Treatment</span><span class="index__meta">Painless · Laser-assisted</span>
+      </li>
+      <li class="index__row" data-img="https://revampdental.com/wp-content/uploads/2025/12/braces-crown.png">
+        <span class="index__no">03</span><span class="index__name">Braces &amp; Aligners</span><span class="index__meta">Metal · Ceramic · Clear aligners</span>
+      </li>
+      <li class="index__row" data-img="https://revampdental.com/wp-content/uploads/2025/12/tooth-whitening-2.png">
+        <span class="index__no">04</span><span class="index__name">Teeth Whitening</span><span class="index__meta">In-clinic · Visible in one sitting</span>
+      </li>
+      <li class="index__row" data-img="https://revampdental.com/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-24-at-12.57.33-e1769515973619.jpeg">
+        <span class="index__no">05</span><span class="index__name">Wisdom Tooth Removal</span><span class="index__meta">Surgical · Smooth recovery</span>
+      </li>
+      <li class="index__row" data-img="https://revampdental.com/wp-content/uploads/2026/01/images-3.jpg">
+        <span class="index__no">06</span><span class="index__name">Pediatric Dentistry</span><span class="index__meta">Gentle care for children</span>
+      </li>
+      <li class="index__row" data-img="https://revampdental.com/wp-content/uploads/2025/12/gum-problem.png">
+        <span class="index__no">07</span><span class="index__name">Gum Treatment</span><span class="index__meta">Laser gum &amp; soft tissue</span>
+      </li>
+      <li class="index__row" data-img="https://revampdental.com/wp-content/uploads/2026/01/dfjjdf-e1769516047296.jpg">
+        <span class="index__no">08</span><span class="index__name">Bridges &amp; Crowns</span><span class="index__meta">Natural-looking restorations</span>
+      </li>
+    </ul>
+    <div class="index__viewer" aria-hidden="true">
+      <img id="indexImg" src="https://revampdental.com/wp-content/uploads/2025/12/dental-implant-2.png" alt="" />
+    </div>
+  </div>
+
+  <a href="#book" class="btn btn--ghost" data-magnetic>
+    <span class="btn__label"><span>Discuss your treatment</span><span>Discuss your treatment</span></span>
+  </a>
+</section>
+
+<!-- WHY -->
+<section class="why" id="why">
+  <div class="why__grain" aria-hidden="true"></div>
+  <div class="section-head section-head--light">
+    <span class="eyebrow">02 — Why Revamp</span>
+    <h2 class="section-title reveal-lines">More patients choose us<br/>for reasons that last.</h2>
+  </div>
+  <ol class="reasons">
+    <li class="reason">
+      <span class="reason__no">01</span>
+      <h3>Laser-assisted treatment</h3>
+      <p>Gum, soft-tissue and whitening procedures done with lasers, for less bleeding, faster healing and far less discomfort.</p>
+    </li>
+    <li class="reason">
+      <span class="reason__no">02</span>
+      <h3>Every specialist, one roof</h3>
+      <p>Implantologists, endodontists, orthodontists, pedodontists and surgeons all in one place. No referrals across the city.</p>
+    </li>
+    <li class="reason">
+      <span class="reason__no">03</span>
+      <h3>No-cost EMI</h3>
+      <p>Flexible payment plans so the right treatment is never out of reach. We explain the full cost before we begin.</p>
+    </li>
+    <li class="reason">
+      <span class="reason__no">04</span>
+      <h3>Strict sterilization</h3>
+      <p>A protocol-driven safety standard on every instrument, every chair, every visit. Your safety is never assumed.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- TEAM -->
+<section class="team" id="team">
+  <div class="section-head">
+    <span class="eyebrow eyebrow--dark">03 — The Specialists</span>
+    <h2 class="section-title reveal-lines">Twelve experts.<br/>One standard of care.</h2>
+    <p class="section-lead">Drag to meet the people who will look after your smile.</p>
+  </div>
+  <div class="roster" id="roster">
+    <article class="doc"><div class="doc__img"><img src="https://revampdental.com/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-20-at-11.36.37-e1769358388899.jpeg" alt="Dr. Jyothi Maddela" /></div><h3>Dr. Jyothi Maddela</h3><p>Public Health Dentist · Founder</p></article>
+    <article class="doc"><div class="doc__img"><img src="https://revampdental.com/wp-content/uploads/2026/01/dr1.jpg" alt="Dr. Himaja" /></div><h3>Dr. Himaja</h3><p>Oral &amp; Maxillofacial Surgeon · Implantologist</p></article>
+    <article class="doc"><div class="doc__img"><img src="https://revampdental.com/wp-content/uploads/2026/01/dr2-e1769358356472.jpg" alt="Dr. Balaji" /></div><h3>Dr. Balaji</h3><p>Pediatric Dentist</p></article>
+    <article class="doc"><div class="doc__img"><img src="https://revampdental.com/wp-content/uploads/2026/01/WhatsApp-Image-2025-06-12-at-23.00.32-e1750074825794.jpeg" alt="Dr. Aditya Mohan" /></div><h3>Dr. Aditya Mohan</h3><p>Oral &amp; Maxillofacial Surgeon</p></article>
+    <article class="doc"><div class="doc__img"><img src="https://revampdental.com/wp-content/uploads/2026/01/dr3.jpg" alt="Dr. Shanti Priya" /></div><h3>Dr. Shanti Priya</h3><p>Endodontist &amp; Cosmetic Dentist</p></article>
+    <article class="doc"><div class="doc__img"><img src="https://revampdental.com/wp-content/uploads/2026/01/dr4.jpg" alt="Dr. Maliha Fathima" /></div><h3>Dr. Maliha Fathima</h3><p>Prosthodontist</p></article>
+    <article class="doc"><div class="doc__img"><img src="https://revampdental.com/wp-content/uploads/2026/01/d1-e1699516604536.jpg" alt="Dr. T. Sri Santosh" /></div><h3>Dr. T. Sri Santosh</h3><p>Orthodontist</p></article>
+    <article class="doc"><div class="doc__img"><img src="https://revampdental.com/wp-content/uploads/2026/01/d3.jpg" alt="Dr. Anurag Lahoti" /></div><h3>Dr. Anurag Lahoti</h3><p>Prosthodontist &amp; Implantologist</p></article>
+    <article class="doc"><div class="doc__img"><img src="https://revampdental.com/wp-content/uploads/2026/01/Untitled-design-80-e1769593708623.png" alt="Dr. Anisha" /></div><h3>Dr. Anisha</h3><p>Oral &amp; Maxillofacial Surgeon</p></article>
+    <article class="doc"><div class="doc__img"><img src="https://revampdental.com/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-28-at-3.49.06-PM.jpeg" alt="Dr. A Bhavani Teja" /></div><h3>Dr. A Bhavani Teja</h3><p>Oral &amp; Maxillofacial Surgeon</p></article>
+    <article class="doc"><div class="doc__img"><img src="https://revampdental.com/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-28-at-7.59.08-PM.jpeg" alt="Dr. Yashaswini" /></div><h3>Dr. Yashaswini</h3><p>Periodontist</p></article>
+    <article class="doc"><div class="doc__img"><img src="https://revampdental.com/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-28-at-7.59.17-PM.jpeg" alt="Dr. Nitisha" /></div><h3>Dr. Nitisha</h3><p>Prosthodontist</p></article>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="quotes" id="quotes">
+  <span class="eyebrow eyebrow--dark">04 — Patient Words</span>
+  <div class="quotes__stage">
+    <blockquote class="quote is-active">
+      <p>“I had a great experience with root canal treatment. Dr. Jyothi explained everything clearly and made it completely pain-free.”</p>
+      <cite>Shasidhar Reddy</cite>
+    </blockquote>
+    <blockquote class="quote">
+      <p>“Had my wisdom tooth removal done. Smooth process, expert care.”</p>
+      <cite>Deekshitha Neelam</cite>
+    </blockquote>
+    <blockquote class="quote">
+      <p>“The staff is super friendly. I got my teeth cleaned and whitened. Highly recommend Revamp Dental.”</p>
+      <cite>N. Neeraja</cite>
+    </blockquote>
+    <blockquote class="quote">
+      <p>“Excellent pediatric care. My child loved the friendly approach and gentle treatment.”</p>
+      <cite>Parent of a young patient</cite>
+    </blockquote>
+  </div>
+  <div class="quotes__dots" id="quoteDots"></div>
+</section>
+
+<!-- STATS BANNER -->
+<section class="banner">
+  <div class="banner__grain" aria-hidden="true"></div>
+  <h2 class="banner__big reveal-lines">Painless dental care,<br/>done right the first time.</h2>
+  <a href="#contact" class="btn btn--accent" data-magnetic>
+    <span class="btn__label"><span>Book Painless Care Today</span><span>Book Painless Care Today</span></span>
+  </a>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="section-head">
+    <span class="eyebrow eyebrow--dark">05 — Questions</span>
+    <h2 class="section-title reveal-lines">Still have<br/>questions?</h2>
+  </div>
+  <div class="accordion">
+    <div class="acc">
+      <button class="acc__q" aria-expanded="false">How do I book an appointment?<span class="acc__icon"></span></button>
+      <div class="acc__a"><p>Call us at +91 70751 88098 or fill out the booking form on this page. We will confirm a time that suits you.</p></div>
+    </div>
+    <div class="acc">
+      <button class="acc__q" aria-expanded="false">What are your clinic timings?<span class="acc__icon"></span></button>
+      <div class="acc__a"><p>Monday to Saturday: 11:00 AM – 3:00 PM and 5:00 PM – 8:00 PM. Sunday: 11:00 AM – 2:00 PM.</p></div>
+    </div>
+    <div class="acc">
+      <button class="acc__q" aria-expanded="false">Where is the clinic located?<span class="acc__icon"></span></button>
+      <div class="acc__a"><p>Near B Bicha Reddy Pure Ghee Sweets, Miyapur Road, Hyderabad, Telangana 500049.</p></div>
+    </div>
+    <div class="acc">
+      <button class="acc__q" aria-expanded="false">What payment modes do you accept?<span class="acc__icon"></span></button>
+      <div class="acc__a"><p>Cash, Debit/Credit cards, UPI (PhonePe, GPay), Paytm, Amazon Pay, and no-cost EMI options.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT + FORM -->
+<section class="contact" id="contact">
+  <div class="contact__grain" aria-hidden="true"></div>
+  <div class="contact__grid">
+    <div class="contact__info">
+      <span class="eyebrow">06 — Get in touch</span>
+      <h2 class="contact__title">Let's get you<br/>booked in.</h2>
+      <ul class="contact__list">
+        <li><span>Visit</span><a href="https://maps.google.com/?q=Revamp+Dental+Clinic+Miyapur" target="_blank" rel="noopener">Near B Bicha Reddy Pure Ghee Sweets, Miyapur Rd, Hyderabad 500049</a></li>
+        <li><span>Call</span><a href="tel:+917075188098">+91 70751 88098</a> · <a href="tel:+917032297499">+91 70322 97499</a></li>
+        <li><span>Email</span><a href="mailto:revampaesthetics23@gmail.com">revampaesthetics23@gmail.com</a></li>
+        <li><span>Hours</span>Mon–Sat 11–3, 5–8 · Sun 11–2</li>
+      </ul>
+      <div class="contact__social">
+        <a href="https://www.instagram.com/revampdental/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/revampdentalclinic" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.youtube.com/@Revampdentalclinichyd" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </div>
+
+    <aside class="bookcard bookcard--light">
+      <h2 class="bookcard__title">Book a Call</h2>
+      <p class="bookcard__note">Tell us a little and an MDS specialist will call you back.</p>
+      <form class="form" id="bookform2" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="YOUR-WEB3FORMS-ACCESS-KEY" />
+        <input type="hidden" name="subject" value="New booking request — Revamp Dental" />
+        <input type="checkbox" name="botcheck" class="hidden" style="display:none" aria-hidden="true" />
+        <div class="field">
+          <input type="text" id="name2" name="name" placeholder=" " required />
+          <label for="name2">Full name</label>
+        </div>
+        <div class="field">
+          <input type="tel" id="phone2" name="phone" placeholder=" " pattern="[0-9+ ]{8,15}" required />
+          <label for="phone2">Phone number</label>
+        </div>
+        <div class="field field--select">
+          <select id="concern2" name="concern" required>
+            <option value="" disabled selected hidden></option>
+            <option>Dental Implants</option>
+            <option>Root Canal</option>
+            <option>Braces &amp; Aligners</option>
+            <option>Teeth Whitening</option>
+            <option>Wisdom Tooth Removal</option>
+            <option>Pediatric Dentistry</option>
+            <option>Gum Treatment</option>
+            <option>General Check-up</option>
+            <option>Something else</option>
+          </select>
+          <label for="concern2">What can we help with?</label>
+        </div>
+        <button type="submit" class="btn btn--accent btn--block" data-magnetic>
+          <span class="btn__label"><span>Request My Call</span><span>Request My Call</span></span>
+        </button>
+        <p class="form__msg" id="formMsg2" role="status"></p>
+      </form>
+    </aside>
+  </div>
+</section>
+
+<footer class="footer">
+  <span>© <span id="year"></span> Revamp Dental Clinic · Miyapur, Hyderabad</span>
+  <span>Modern dentistry. Thoughtful care. Confident smiles.</span>
+</footer>
+
+</main>
+
+<!-- FLOATING CONTACT -->
+<div class="float">
+  <a href="https://wa.me/917075188098" target="_blank" rel="noopener" class="float__btn float__btn--wa" aria-label="WhatsApp us">WhatsApp</a>
+  <a href="tel:+917075188098" class="float__btn float__btn--call" aria-label="Call us">Call</a>
+</div>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
